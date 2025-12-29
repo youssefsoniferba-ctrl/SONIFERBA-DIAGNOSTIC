@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soniferba Diagnostic - Étapes du Diagnostic</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">Étapes du Diagnostic – Soniferba</h1>
+                <p class="subtitle">Diagnostic pour devis sur les automatismes</p>
+            </div>
+        </header>
+
+        <!-- Main Form -->
+        <main class="main-content">
+            <!-- Site Information -->
+            <section class="card">
+                <h2 class="section-title">📍 Informations du Site</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nom du client</label>
+                        <input type="text" id="client" placeholder="Nom et prénom du client">
+                    </div>
+                    <div class="form-group">
+                        <label>Site d'installation</label>
+                        <input type="text" id="site" placeholder="Nom du site">
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="date">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Type d'automatisme</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="automatisme" value="portail_coulissant">
+                                <span>Portail coulissant</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="automatisme" value="portail_battant">
+                                <span>Portail battant</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="automatisme" value="barriere_parking">
+                                <span>Barrière de parking</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="automatisme" value="porte_sectionnelle">
+                                <span>Porte sectionnelle</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="automatisme" value="porte_basculante">
+                                <span>Porte basculante</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="automatisme" value="rideau_metallique">
+                                <span>Rideau métallique</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="automatisme" value="borne_escamotable">
+                                <span>Borne escamotable</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Marque</label>
+                        <input type="text" id="marque" placeholder="Marque du système">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Type de commande</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="commande" value="telecommande">
+                                <span>Télécommande</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="commande" value="badge">
+                                <span>Badge</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="commande" value="digicode">
+                                <span>Digicode</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="commande" value="interphone">
+                                <span>Interphone</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="commande" value="smartphone">
+                                <span>Smartphone</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="commande" value="bouton">
+                                <span>Bouton poussoir</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Adresse complète</label>
+                        <div class="address-input-group">
+                            <input type="text" id="adresse" placeholder="Entrez l'adresse complète">
+                            <button type="button" class="btn-map" id="openMapBtn" title="Ouvrir dans Google Maps">
+                                <span>📍</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Portail - État -->
+            <section class="card">
+                <h2 class="section-title">🔧 Portail - État</h2>
+                <div class="checklist-table">
+                    <div class="table-header">
+                        <div class="col-item">État</div>
+                        <div class="col-check">BON</div>
+                        <div class="col-check">MOYEN</div>
+                        <div class="col-check">H.S</div>
+                        <div class="col-comment">Commentaire</div>
+                    </div>
+                    <div class="table-row" data-item="moteur">
+                        <div class="col-item">Moteur</div>
+                        <div class="col-check"><input type="checkbox" name="moteur" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="moteur" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="moteur" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                    <div class="table-row" data-item="ressort">
+                        <div class="col-item">Ressort, pignon, courroie, crémaillère, câbles, chaîne</div>
+                        <div class="col-check"><input type="checkbox" name="ressort" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="ressort" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="ressort" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                    <div class="table-row" data-item="fin_course">
+                        <div class="col-item">Fin de course</div>
+                        <div class="col-check"><input type="checkbox" name="fin_course" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="fin_course" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="fin_course" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                    <div class="table-row" data-item="contrepoids">
+                        <div class="col-item">Contrepoids, équilibrage, guidage, coulisses, roulettes</div>
+                        <div class="col-check"><input type="checkbox" name="contrepoids" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="contrepoids" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="contrepoids" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                    <div class="table-row" data-item="butees">
+                        <div class="col-item">Butées</div>
+                        <div class="col-check"><input type="checkbox" name="butees" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="butees" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="butees" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                    <div class="table-row" data-item="charniere">
+                        <div class="col-item">Charnières, soubures</div>
+                        <div class="col-check"><input type="checkbox" name="charniere" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="charniere" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="charniere" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                    <div class="table-row" data-item="verrouillage">
+                        <div class="col-item">Système de verrouillage</div>
+                        <div class="col-check"><input type="checkbox" name="verrouillage" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="verrouillage" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="verrouillage" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sécurité -->
+            <section class="card">
+                <h2 class="section-title">🛡️ Sécurité</h2>
+                <div class="checklist-table">
+                    <div class="table-header">
+                        <div class="col-item">État</div>
+                        <div class="col-check">BON</div>
+                        <div class="col-check">MOYEN</div>
+                        <div class="col-check">H.S</div>
+                        <div class="col-comment">Commentaire</div>
+                    </div>
+                    <div class="table-row" data-item="photo_int">
+                        <div class="col-item">Photocellules intérieures</div>
+                        <div class="col-check"><input type="checkbox" name="photo_int" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="photo_int" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="photo_int" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                    <div class="table-row" data-item="photo_ext">
+                        <div class="col-item">Cellules extérieures</div>
+                        <div class="col-check"><input type="checkbox" name="photo_ext" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="photo_ext" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="photo_ext" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                    <div class="table-row" data-item="palpeur">
+                        <div class="col-item">Palpeur</div>
+                        <div class="col-check"><input type="checkbox" name="palpeur" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="palpeur" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="palpeur" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                    <div class="table-row" data-item="palpeur_avant">
+                        <div class="col-item">Palpeur embarqué avant</div>
+                        <div class="col-check"><input type="checkbox" name="palpeur_avant" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="palpeur_avant" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="palpeur_avant" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                    <div class="table-row" data-item="palpeur_arriere">
+                        <div class="col-item">Palpeur embarqué arrière</div>
+                        <div class="col-check"><input type="checkbox" name="palpeur_arriere" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="palpeur_arriere" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="palpeur_arriere" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                    <div class="table-row" data-item="transmetteur">
+                        <div class="col-item">Transmetteur infra rouge</div>
+                        <div class="col-check"><input type="checkbox" name="transmetteur" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="transmetteur" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="transmetteur" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                    <div class="table-row" data-item="deverrouillage">
+                        <div class="col-item">Déverrouillage</div>
+                        <div class="col-check"><input type="checkbox" name="deverrouillage" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="deverrouillage" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="deverrouillage" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                    <div class="table-row" data-item="peinture">
+                        <div class="col-item">Peinture au sol</div>
+                        <div class="col-check"><input type="checkbox" name="peinture" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="peinture" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="peinture" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contrôle Électrique -->
+            <section class="card">
+                <h2 class="section-title">⚡ Contrôle Électrique</h2>
+                <div class="checklist-table">
+                    <div class="table-header">
+                        <div class="col-item">État</div>
+                        <div class="col-check">BON</div>
+                        <div class="col-check">MOYEN</div>
+                        <div class="col-check">H.S</div>
+                        <div class="col-comment">Commentaire</div>
+                    </div>
+                    <div class="table-row" data-item="centrale">
+                        <div class="col-item">Centrale</div>
+                        <div class="col-check"><input type="checkbox" name="centrale" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="centrale" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="centrale" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                    <div class="table-row" data-item="clignotant">
+                        <div class="col-item">Clignotant</div>
+                        <div class="col-check"><input type="checkbox" name="clignotant" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="clignotant" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="clignotant" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                    <div class="table-row" data-item="eclairage">
+                        <div class="col-item">Éclairage de zone</div>
+                        <div class="col-check"><input type="checkbox" name="eclairage" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="eclairage" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="eclairage" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                    <div class="table-row" data-item="cable">
+                        <div class="col-item">Câble</div>
+                        <div class="col-check"><input type="checkbox" name="cable" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="cable" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="cable" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                    <div class="table-row" data-item="cmd_ouverture">
+                        <div class="col-item">Commande d'ouverture</div>
+                        <div class="col-check"><input type="checkbox" name="cmd_ouverture" value="bon"></div>
+                        <div class="col-check"><input type="checkbox" name="cmd_ouverture" value="moyen"></div>
+                        <div class="col-check"><input type="checkbox" name="cmd_ouverture" value="hs"></div>
+                        <div class="col-comment"><input type="text" placeholder="Commentaire"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Test de Fonctionnement -->
+            <section class="card">
+                <h2 class="section-title">✅ Test de Fonctionnement</h2>
+                <div class="test-section">
+                    <div class="test-result">
+                        <label class="radio-label large">
+                            <input type="radio" name="test" value="oui">
+                            <span>✓ Fonctionne correctement</span>
+                        </label>
+                        <label class="radio-label large">
+                            <input type="radio" name="test" value="non">
+                            <span>✗ Ne fonctionne pas correctement</span>
+                        </label>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Travaux à prévoir</label>
+                        <textarea id="travaux" rows="3" placeholder="Détails des travaux nécessaires..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            </section>
+
+            <!-- Photos -->
+            <section class="card">
+                <h2 class="section-title">📸 Photos du Diagnostic</h2>
+                <div class="photo-section">
+                    <div class="photo-upload-area">
+                        <input type="file" id="photoInput" accept="image/*" capture="environment" multiple
+                            style="display: none;">
+                        <button type="button" class="btn btn-photo" id="takePhotoBtn">
+                            <span class="btn-icon">📷</span>
+                            Prendre une photo
+                        </button>
+                        <button type="button" class="btn btn-photo" id="uploadPhotoBtn">
+                            <span class="btn-icon">🖼️</span>
+                            Choisir depuis la galerie
+                        </button>
+                    </div>
+                    <div class="photo-grid" id="photoGrid">
+                        <!-- Photos will be displayed here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Remarques -->
+            <section class="card">
+                <h2 class="section-title">📝 Remarques</h2>
+                <div class="form-group full-width">
+                    <textarea id="remarques" rows="4" placeholder="Remarques générales sur le diagnostic..."></textarea>
+                </div>
+            </section>
+
+
+            <!-- Actions -->
+            <div class="actions">
+                <button class="btn btn-secondary" id="resetBtn">
+                    <span class="btn-icon">🔄</span>
+                    Réinitialiser
+                </button>
+                <button class="btn btn-primary" id="generateBtn">
+                    <span class="btn-icon">📄</span>
+                    Générer Devis
+                </button>
+                <button class="btn btn-success" id="payBtn">
+                    <span class="btn-icon">💳</span>
+                    Payer avec SumUp
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2025 Soniferba - Diagnostic Automatismes</p>
+        </footer>
+    </div>
+
+    <!-- jsPDF Library for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script src="firebase-config.js"></script>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
